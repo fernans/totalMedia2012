@@ -1,0 +1,183 @@
+
+
+
+
+
+
+
+function aiMain.juego1_onLoop()
+
+
+local distMin=1.1
+
+
+local f,h,d=0
+local aciertos=0
+local activo=false
+
+
+if(this.jugando())then
+if(this.tiempo()>0)then
+ table.empty(this.temp())
+for i=0,2 do
+ activo=false
+h=table.getAt(this.huecos(),i)
+for j=0,2 do
+f=table.getAt(this.objetos(),j)
+if(object.isVisible(f))then
+if(object.getDistanceToObject(f,h)<distMin)then
+activo=true
+table.add(this.temp(),j)
+end
+end
+end
+
+if(activo)then
+aciertos=aciertos+1
+if(not table.getAt(this.huecosActivos(),i))then
+
+table.setAt(this.huecosActivos(),i,true)
+this.sendEvent("onEnviarTecla",this.numToTecla(i,true))
+end
+else
+if(table.getAt(this.huecosActivos(),i))then
+
+table.setAt(this.huecosActivos(),i,false)
+this.sendEvent("onEnviarTecla",this.numToTecla(i))
+end
+end
+end
+
+for i=3,5 do
+ activo=false
+h=table.getAt(this.huecos(),i)
+for j=3,5 do
+f=table.getAt(this.objetos(),j)
+if(object.isVisible(f))then
+if(object.getDistanceToObject(f,h)<distMin)then
+activo=true
+table.add(this.temp(),j)
+end
+end
+end
+
+if(activo)then
+aciertos=aciertos+1
+if(not table.getAt(this.huecosActivos(),i))then
+
+table.setAt(this.huecosActivos(),i,true)
+this.sendEvent("onEnviarTecla",this.numToTecla(i,true))
+end
+else
+if(table.getAt(this.huecosActivos(),i))then
+
+table.setAt(this.huecosActivos(),i,false)
+this.sendEvent("onEnviarTecla",this.numToTecla(i))
+end
+end
+end
+
+for i=6,7 do
+ activo=false
+h=table.getAt(this.huecos(),i)
+for j=6,7 do
+f=table.getAt(this.objetos(),j)
+if(object.isVisible(f))then
+if(object.getDistanceToObject(f,h)<distMin)then
+activo=true
+table.add(this.temp(),j)
+end
+end
+end
+
+if(activo)then
+aciertos=aciertos+1
+if(not table.getAt(this.huecosActivos(),i))then
+
+table.setAt(this.huecosActivos(),i,true)
+this.sendEvent("onEnviarTecla",this.numToTecla(i,true))
+end
+else
+if(table.getAt(this.huecosActivos(),i))then
+
+table.setAt(this.huecosActivos(),i,false)
+this.sendEvent("onEnviarTecla",this.numToTecla(i))
+end
+end
+end
+
+
+for i=0,7 do
+this.activarFicha(i,table.contains(this.temp(),i))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+
+if(aciertos>=8)then
+
+ this.jugando(false)
+this.sendEvent("onEnviarTecla","G")
+
+end
+else
+
+ this.jugando(false)
+this.sendEvent("onEnviarTecla","g")
+
+end
+end
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end

@@ -1,0 +1,21 @@
+
+
+
+
+
+
+
+function aiMain.standBy_onEnter()
+
+
+
+this.ocultarFichas()
+
+
+this.sendEvent("onEnviarTecla","0")
+
+this.currentState("standBy")
+
+
+
+end

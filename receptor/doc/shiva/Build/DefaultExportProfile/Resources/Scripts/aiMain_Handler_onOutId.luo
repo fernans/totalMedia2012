@@ -1,0 +1,23 @@
+
+
+
+
+
+
+
+function aiMain.onOutId(id)
+
+
+if(id==8)then
+ if(this.currentState()=="standBy")then
+this.reseting(false)
+end
+else
+ local d=table.getAt(this.objetos(),id)
+if(d~=nil)then
+object.setVisible(d,false)
+end
+end
+
+
+end

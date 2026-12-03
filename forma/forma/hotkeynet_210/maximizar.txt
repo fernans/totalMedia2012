@@ -1,0 +1,5 @@
+<hotkey Ctrl F1>
+<sendpc local>
+<sendwin circulos>
+<RemoveWinFrame>
+<SetWinRect 0 0 2560 800>

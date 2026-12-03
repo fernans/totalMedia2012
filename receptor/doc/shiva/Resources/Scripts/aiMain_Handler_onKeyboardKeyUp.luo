@@ -1,0 +1,19 @@
+
+
+
+
+
+
+
+function aiMain.onKeyboardKeyUp(kKeyCode)
+
+
+
+
+
+
+if(kKeyCode==input.kKey7 or kKeyCode==input.kKeyHome)then
+this.pressQuitFlag(false)
+end
+
+end

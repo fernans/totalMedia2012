@@ -1,0 +1,269 @@
+
+
+
+
+
+
+
+function aiMain.idioma_onLoop()
+
+
+
+local minDist=2
+
+table.empty(this.temp())
+
+
+
+
+local numCastellano=0
+local distCastellano=100000
+local distCastellano2=100000
+local distCastellano3=100000
+local f1=table.getAt(this.objetos(),0)
+local f2=table.getAt(this.objetos(),1)
+local f3=table.getAt(this.objetos(),2)
+local f4=table.getAt(this.objetos(),3)
+if(object.isVisible(f1)and object.isVisible(f2))then
+numCastellano=numCastellano+1
+local d=object.getDistanceToObject(f1,f2)
+if(d<distCastellano)then
+distCastellano3=distCastellano2
+distCastellano2=distCastellano
+distCastellano=d
+end
+if(d<minDist)then
+table.add(this.temp(),0)
+table.add(this.temp(),1)
+end
+end
+if(object.isVisible(f1)and object.isVisible(f3))then
+numCastellano=numCastellano+1
+local d=object.getDistanceToObject(f1,f3)
+if(d<distCastellano)then
+distCastellano3=distCastellano2
+distCastellano2=distCastellano
+distCastellano=d
+end
+if(d<minDist)then
+table.add(this.temp(),0)
+table.add(this.temp(),2)
+end
+end
+if(object.isVisible(f1)and object.isVisible(f4))then
+numCastellano=numCastellano+1
+local d=object.getDistanceToObject(f1,f4)
+if(d<distCastellano)then
+distCastellano3=distCastellano2
+distCastellano2=distCastellano
+distCastellano=d
+end
+if(d<minDist)then
+table.add(this.temp(),0)
+table.add(this.temp(),3)
+end
+end
+if(object.isVisible(f2)and object.isVisible(f3))then
+numCastellano=numCastellano+1
+local d=object.getDistanceToObject(f2,f3)
+if(d<distCastellano)then
+distCastellano3=distCastellano2
+distCastellano2=distCastellano
+distCastellano=d
+end
+if(d<minDist)then
+table.add(this.temp(),1)
+table.add(this.temp(),2)
+end
+end
+if(object.isVisible(f2)and object.isVisible(f4))then
+numCastellano=numCastellano+1
+local d=object.getDistanceToObject(f2,f4)
+if(d<distCastellano)then
+distCastellano3=distCastellano2
+distCastellano2=distCastellano
+distCastellano=d
+end
+if(d<minDist)then
+table.add(this.temp(),1)
+table.add(this.temp(),3)
+end
+end
+if(object.isVisible(f3)and object.isVisible(f4))then
+numCastellano=numCastellano+1
+local d=object.getDistanceToObject(f3,f4)
+if(d<distCastellano)then
+distCastellano3=distCastellano2
+distCastellano2=distCastellano
+distCastellano=d
+end
+if(d<minDist)then
+table.add(this.temp(),2)
+table.add(this.temp(),3)
+end
+end
+
+if(distCastellano3<minDist)then
+
+
+
+this.idiomaCastellano(true)
+this.sendEvent("onEnviarTecla","2")
+this.videoIntro()
+end
+
+
+
+
+local numValenciano=0
+local distValenciano=100000
+local distValenciano2=100000
+local distValenciano3=100000
+local f5=table.getAt(this.objetos(),4)
+local f6=table.getAt(this.objetos(),5)
+local f7=table.getAt(this.objetos(),6)
+local f8=table.getAt(this.objetos(),7)
+if(object.isVisible(f5)and object.isVisible(f6))then
+numValenciano=numValenciano+1
+local d=object.getDistanceToObject(f5,f6)
+if(d<distValenciano)then
+distValenciano3=distValenciano2
+distValenciano2=distValenciano
+distValenciano=d
+end
+if(d<minDist)then
+table.add(this.temp(),4)
+table.add(this.temp(),5)
+end
+end
+if(object.isVisible(f5)and object.isVisible(f7))then
+numValenciano=numValenciano+1
+local d=object.getDistanceToObject(f5,f7)
+if(d<distValenciano)then
+distValenciano3=distValenciano2
+distValenciano2=distValenciano
+distValenciano=d
+end
+if(d<minDist)then
+table.add(this.temp(),4)
+table.add(this.temp(),6)
+end
+end
+if(object.isVisible(f5)and object.isVisible(f8))then
+numValenciano=numValenciano+1
+local d=object.getDistanceToObject(f5,f8)
+if(d<distValenciano)then
+distValenciano3=distValenciano2
+distValenciano2=distValenciano
+distValenciano=d
+end
+if(d<minDist)then
+table.add(this.temp(),4)
+table.add(this.temp(),7)
+end
+end
+if(object.isVisible(f6)and object.isVisible(f7))then
+numValenciano=numValenciano+1
+local d=object.getDistanceToObject(f6,f7)
+if(d<distValenciano)then
+distValenciano3=distValenciano2
+distValenciano2=distValenciano
+distValenciano=d
+end
+if(d<minDist)then
+table.add(this.temp(),5)
+table.add(this.temp(),6)
+end
+end
+if(object.isVisible(f6)and object.isVisible(f8))then
+numValenciano=numValenciano+1
+local d=object.getDistanceToObject(f6,f8)
+if(d<distValenciano)then
+distValenciano3=distValenciano2
+distValenciano2=distValenciano
+distValenciano=d
+end
+if(d<minDist)then
+table.add(this.temp(),5)
+table.add(this.temp(),7)
+end
+end
+if(object.isVisible(f7)and object.isVisible(f8))then
+numValenciano=numValenciano+1
+local d=object.getDistanceToObject(f7,f8)
+if(d<distValenciano)then
+distValenciano3=distValenciano2
+distValenciano2=distValenciano
+distValenciano=d
+end
+if(d<minDist)then
+table.add(this.temp(),6)
+table.add(this.temp(),7)
+end
+end
+
+if(distValenciano3<minDist)then
+
+
+
+this.idiomaCastellano(false)
+this.sendEvent("onEnviarTecla","3")
+this.videoIntro()
+end
+
+
+
+for i=0,7 do
+this.activarFicha(i,table.contains(this.temp(),i))
+end
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end

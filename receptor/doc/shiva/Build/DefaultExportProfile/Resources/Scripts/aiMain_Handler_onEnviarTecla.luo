@@ -1,0 +1,16 @@
+
+
+
+
+
+
+
+function aiMain.onEnviarTecla(tecla)
+
+
+
+
+
+log.message("onEnviarTecla: "..tecla)
+
+end

@@ -1,0 +1,205 @@
+
+
+
+
+
+
+
+function aiMain.juego2_onLoop()
+
+
+
+local distMin=1.1
+
+
+local f,h,d=0
+local aciertos=0
+local activo=false
+if(this.jugando())then
+if(this.tiempo()>0)then
+ table.empty(this.temp())
+for i=0,1 do
+ activo=false
+h=table.getAt(this.huecos(),i)
+for j=0,1 do
+f=table.getAt(this.objetos(),j)
+if(object.isVisible(f))then
+if(object.getDistanceToObject(f,h)<distMin)then
+activo=true
+table.add(this.temp(),j)
+end
+end
+end
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+
+for i=2,4 do
+ activo=false
+h=table.getAt(this.huecos(),i)
+for j=2,4 do
+f=table.getAt(this.objetos(),j)
+if(object.isVisible(f))then
+if(object.getDistanceToObject(f,h)<distMin)then
+activo=true
+table.add(this.temp(),j)
+end
+end
+end
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+
+for i=5,7 do
+ activo=false
+h=table.getAt(this.huecos(),i)
+for j=5,7 do
+f=table.getAt(this.objetos(),j)
+if(object.isVisible(f))then
+if(object.getDistanceToObject(f,h)<distMin)then
+activo=true
+table.add(this.temp(),j)
+end
+end
+end
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+
+
+for i=0,7 do
+
+
+local f=table.getAt(this.objetos(),i)
+local act=table.getAt(this.fichasActivas(),i)
+if(table.contains(this.temp(),i)and not act)then
+
+
+this.sendEvent("onEnviarTecla",this.numToTecla(i,true))
+this.activarFicha(i,true)
+end
+if(not table.contains(this.temp(),i)and act)then
+
+
+this.sendEvent("onEnviarTecla",this.numToTecla(i))
+this.activarFicha(i,false)
+end
+if(table.contains(this.temp(),i))then
+aciertos=aciertos+1
+end
+
+
+
+
+
+
+
+
+
+
+
+
+
+end
+
+if(aciertos>=8)then
+
+ this.jugando(false)
+this.sendEvent("onEnviarTecla","G")
+
+end
+else
+
+ this.jugando(false)
+this.sendEvent("onEnviarTecla","g")
+
+end
+end
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end

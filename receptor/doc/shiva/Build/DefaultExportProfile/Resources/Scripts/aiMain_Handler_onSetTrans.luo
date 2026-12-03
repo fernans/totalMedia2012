@@ -1,0 +1,116 @@
+
+
+
+
+
+
+
+function aiMain.onSetTrans(id,tx,ty,tz,_rx,_ry,_rz)
+
+
+
+
+
+
+local velMin=0.5
+
+local obj=table.getAt(this.objetos(),id)
+if(obj)then
+
+tx=tx
+ty=ty
+tz=-10
+ _rx,_ry,_rz=180,0,-_rz
+
+tx=tx*this.factorX()
+ty=ty*this.factorY()
+
+
+local r2=(tx*tx)+(ty*ty)
+tx=tx*(1+this.rx()*r2)
+ty=ty*(1+this.ry()*r2)
+
+
+tx=tx+this.offsetX()
+ty=ty+this.offsetY()
+
+
+
+
+
+
+local px,py,pz=object.getTranslation(obj,object.kGlobalSpace)
+local prx,pry,prz=object.getRotation(obj,object.kGlobalSpace)
+prx,pry,prz=-prx,-pry,-prz
+
+
+
+
+
+if(object.isVisible(obj))then
+
+
+
+
+
+local vx,vy,vz=math.vectorSubtract(tx,ty,0,px,py,0)
+
+
+
+
+
+
+local nivelx=math.clamp(math.abs(vx)/velMin,0.5,1.5)
+tx=px+vx*nivelx
+local nively=math.clamp(math.abs(vy)/velMin,0.5,1.5)
+ty=py+vy*nively
+
+end
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+object.setTranslation(obj,tx,ty,tz,object.kGlobalSpace)
+object.resetRotation(obj,object.kGlobalSpace)
+object.rotate(obj,0,0,_rz,object.kLocalSpace)
+object.rotate(obj,0,_ry,0,object.kLocalSpace)
+object.rotate(obj,_rx,0,0,object.kLocalSpace)
+
+
+
+
+end
+
+
+end

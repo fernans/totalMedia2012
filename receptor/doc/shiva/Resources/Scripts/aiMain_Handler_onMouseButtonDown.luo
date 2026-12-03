@@ -1,0 +1,19 @@
+
+
+
+
+
+
+
+function aiMain.onMouseButtonDown(nButton,nPointX,nPointY,nRayPntX,nRayPntY,nRayPntZ,nRayDirX,nRayDirY,nRayDirZ)
+
+
+
+
+
+
+
+
+
+
+end

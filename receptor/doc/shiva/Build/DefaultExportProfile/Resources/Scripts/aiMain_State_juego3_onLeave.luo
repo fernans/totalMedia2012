@@ -1,0 +1,15 @@
+
+
+
+
+
+
+
+function aiMain.juego3_onLeave()
+
+
+this.jugando(false)
+hud.destroyTemplateInstance(this.getUser(),"tiempo")
+
+
+end

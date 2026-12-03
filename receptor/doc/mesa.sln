@@ -1,0 +1,26 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 11.00
+# Visual C++ Express 2010
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "mesa", "mesa.vcxproj", "{2117C87F-2B21-46A7-AA25-5D1A8EDDB023}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "minimesa", "..\minimesa\minimesa.vcxproj", "{CA78B751-B851-49CB-AD3B-CF6DB456E6FC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Win32 = Debug|Win32
+		Release|Win32 = Release|Win32
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{2117C87F-2B21-46A7-AA25-5D1A8EDDB023}.Debug|Win32.ActiveCfg = Release|Win32
+		{2117C87F-2B21-46A7-AA25-5D1A8EDDB023}.Debug|Win32.Build.0 = Release|Win32
+		{2117C87F-2B21-46A7-AA25-5D1A8EDDB023}.Release|Win32.ActiveCfg = Release|Win32
+		{2117C87F-2B21-46A7-AA25-5D1A8EDDB023}.Release|Win32.Build.0 = Release|Win32
+		{CA78B751-B851-49CB-AD3B-CF6DB456E6FC}.Debug|Win32.ActiveCfg = Debug|Win32
+		{CA78B751-B851-49CB-AD3B-CF6DB456E6FC}.Debug|Win32.Build.0 = Debug|Win32
+		{CA78B751-B851-49CB-AD3B-CF6DB456E6FC}.Release|Win32.ActiveCfg = Release|Win32
+		{CA78B751-B851-49CB-AD3B-CF6DB456E6FC}.Release|Win32.Build.0 = Release|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

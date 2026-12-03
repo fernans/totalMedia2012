@@ -1,0 +1,63 @@
+<languageVersion : 1.0;>
+// Calculates Level Of Detail
+// uv: uv coordinate of lookup into texture
+// size: size of texture
+
+kernel SimpleSpherical<
+  namespace : "com.pufferfish.shaders.SimpleSpherical";
+  vendor : "PufferFish";
+  version : 1;
+  description : "Simple Spherical Projection";
+>
+{
+  parameter float2 imageSize<
+    minValue: float2(0.0, 0.0);
+    maxValue: float2(4096.0, 4096.0);
+    defaultValue: float2(2100.0, 1050.0);
+  >;
+
+  parameter float2 screenSize<
+    minValue: float2(0.0, 0.0);
+    maxValue: float2(4096.0, 4096.0);
+    defaultValue: float2(1400.0, 1050.0);
+  >;
+
+  const float PI = 3.14159265359;
+  const float TAU = 2.0 * PI;
+
+  input image4 source;
+  output pixel4 destination;
+
+  void evaluatePixel() {
+    // We start with coordinates in screen space and convert to polar coordinates
+    
+    // Convert [0,1], [0,1] screen space to [-1,1], [1,-1] space (standard cartesian space)
+    float2 texcoord = (outCoord() / screenSize) * 2.0 - 1.0;
+    texcoord.y = -texcoord.y;
+    
+    // Scale x (we don't want to fill the screen horizontally)
+    float2 disc = float2(texcoord.x * screenSize.x / screenSize.y, texcoord.y);
+    float radius = length(disc);
+  
+    if (radius < 1.0) {
+      // Manual adjustment of sphere warp
+      radius = radius * 0.88;  // (projection doesn't cover full sphere)
+
+      float theta = mod(TAU + atan(disc.y, disc.x), TAU);
+    
+      // Construct spherical coordinates
+      // (Is the original map based on spherical coordinates?)
+      // These are scaled to [0, 1] to do a texture lookup
+      float2 spherical;
+      spherical.x = theta / TAU;
+      spherical.y = radius;
+
+      destination = sample(source, spherical * (imageSize - float2(1.0, 1.0)));
+    }
+    else {
+      // Set the area outside the circle to black
+      // Projecting content into this area will cause light flares on the sphere
+      destination = pixel4(0.0, 0.0, 0.0, 1.0);
+    }
+  }
+}

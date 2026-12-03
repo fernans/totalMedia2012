@@ -1,0 +1,22 @@
+
+
+
+
+
+
+
+function aiMain.onTiempo()
+
+
+if(this.jugando())then
+
+this.tiempo(this.tiempoOrig()-system.getTimeOfDay())
+
+this.tiempoToText(this.tiempo(),hud.getComponent(this.getUser(),"tiempo.tiempo"))
+
+if(this.tiempo()>0)then
+this.postEvent(0.5,"onTiempo")
+end
+end
+
+end

@@ -1,0 +1,66 @@
+
+
+
+
+
+
+
+function aiMain.juego3_onLoop()
+
+
+local distMin=1.1
+
+local f
+local h
+local v
+local d=0
+local str=""
+local aciertos=0
+if(this.jugando())then
+if(this.tiempo()>0)then
+
+ for i=0,7 do
+f=table.getAt(this.objetos(),i)
+h=table.getAt(this.huecos(),i)
+v=object.isVisible(f)
+d=object.getDistanceToObject(f,h)
+if(v)then str=str..(i+1)..": "..d.."\n"end
+local act=table.getAt(this.huecosActivos(),i)
+if((not act)and(v and d<distMin))then
+
+table.setAt(this.huecosActivos(),i,true)
+this.sendEvent("onEnviarTecla",this.numToTecla(i,true))
+act=true
+
+this.activarFicha(i,true)
+
+elseif(act and(d>distMin or(not v)))then
+
+table.setAt(this.huecosActivos(),i,false)
+this.sendEvent("onEnviarTecla",this.numToTecla(i))
+act=false
+
+this.activarFicha(i,false)
+
+end
+if(act)then aciertos=aciertos+1 end
+end
+if(aciertos>=8)then
+
+ this.jugando(false)
+this.sendEvent("onEnviarTecla","G")
+
+end
+else
+
+ this.jugando(false)
+this.sendEvent("onEnviarTecla","g")
+
+end
+end
+
+
+
+
+
+end

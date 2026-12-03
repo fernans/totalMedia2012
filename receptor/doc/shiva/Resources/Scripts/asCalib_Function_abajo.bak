@@ -1,0 +1,44 @@
+--------------------------------------------------------------------------------
+--  Function......... : abajo
+--  Author........... : 
+--  Description...... : 
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+function asCalib.abajo ( )
+--------------------------------------------------------------------------------
+	
+	--
+	-- Write your code here, using 'this' as current AI instance.
+	--
+	local t=nil
+    if (this.seleccion ( )=="I") then
+        log.message ( "abajo I" )
+        --local m = mesh.getResourceHandle ( "output" )
+        local m = shape.getMesh ( scene.getTaggedObject ( application.getCurrentUserScene ( ), "output" ) )
+        log.message ( "resourceHandle:" )
+        if (m~=nil) then log.message ( "OK" ) else log.message ( "no" ) end
+        
+        mesh.setSubsetVertexBufferDynamic ( m, 0, true )
+        mesh.lockSubsetVertexBuffer ( m, 0, mesh.kLockReadWrite )
+        log.message ( "lock "..mesh.getSubsetVertexCount ( m,0 ) )
+        
+        for a=0,(mesh.getSubsetVertexCount ( m,0 )-2) do
+            local x,y,z = mesh.getSubsetVertexPosition ( m, 0, a )
+            log.message ( "SubsetVertexPosition: ")
+            if (x~=nil) then log.message ( "x "..x ) end
+            if (y~=nil) then log.message ( "y "..y ) end
+            if (z~=nil) then log.message ( "z "..z ) end
+            log.message ( "-----" )
+            y=y+1;
+            mesh.setSubsetVertexPosition ( m, 0, a, x,y,z )
+        end
+        mesh.unlockSubsetVertexBuffer ( m,0 )
+        mesh.updateBoundingVolumes ( m )
+        
+        --local salida="x: "..x.."   Y: "..y.."   Z: "..z
+        --hud.setLabelText ( hud.getComponent ( this.getUser ( ),"hudCalib.info" ), salida )
+    end
+--------------------------------------------------------------------------------
+end
+--------------------------------------------------------------------------------

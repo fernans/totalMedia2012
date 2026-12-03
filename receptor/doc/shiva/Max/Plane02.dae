@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+  <asset>
+    <contributor>
+      <author>Administrador</author>
+      <authoring_tool>OpenCOLLADA for 3ds Max;  Version: 1.2.5;  Revision: 673;  Platform: Win32;  Configuration: Release Max2010</authoring_tool>
+      <source_data>file:///C:/DATOS/Proyectos/cubensis/cocacola/devshiva/shiva/Max/Plane01.max</source_data>
+    </contributor>
+    <created>2010-06-03T22:19:55</created>
+    <modified>2010-06-03T22:19:55</modified>
+    <unit name="inch" meter="0.0254"/>
+    <up_axis>Z_UP</up_axis>
+  </asset>
+  <library_effects>
+    <effect id="ColorEffectR8G8B136">
+      <profile_COMMON>
+        <technique sid="common">
+          <phong>
+            <ambient>
+              <color>0.03137255 0.03137255 0.5333333 1</color>
+            </ambient>
+            <diffuse>
+              <color>0.03137255 0.03137255 0.5333333 1</color>
+            </diffuse>
+            <specular>
+              <color>1 1 1 1</color>
+            </specular>
+            <shininess>
+              <float>10</float>
+            </shininess>
+            <reflective>
+              <color>0 0 0 1</color>
+            </reflective>
+            <transparent>
+              <color>1 1 1 1</color>
+            </transparent>
+            <transparency>
+              <float>1</float>
+            </transparency>
+          </phong>
+        </technique>
+      </profile_COMMON>
+    </effect>
+  </library_effects>
+  <library_materials>
+    <material id="ColorEffectR8G8B136-material" name="ColorEffectR8G8B136-material">
+      <instance_effect url="#ColorEffectR8G8B136"/>
+    </material>
+  </library_materials>
+  <library_geometries>
+    <geometry id="geom-Plane03" name="Plane03">
+      <mesh>
+        <source id="geom-Plane03-positions">
+          <float_array id="geom-Plane03-positions-array" count="75">-1.485 -2.2 0 -0.7425 -2.2 0 0 -2.2 0 0.7425 -2.2 0 1.485 -2.2 0 -1.485 -1.1 0 -0.7425 -1.1 0 0 -1.1 0 0.7425 -1.1 0 1.485 -1.1 0 -1.485 0 0 -0.7425 0 0 0 0 0 0.7425 0 0 1.485 0 0 -1.485 1.1 0 -0.7425 1.1 0 0 1.1 0 0.7425 1.1 0 1.485 1.1 0 -1.485 2.2 0 -0.7425 2.2 0 0 2.2 0 0.7425 2.2 0 1.485 2.2 0</float_array>
+          <technique_common>
+            <accessor source="#geom-Plane03-positions-array" count="25" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="geom-Plane03-normals">
+          <float_array id="geom-Plane03-normals-array" count="75">0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1</float_array>
+          <technique_common>
+            <accessor source="#geom-Plane03-normals-array" count="25" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <source id="geom-Plane03-map1">
+          <float_array id="geom-Plane03-map1-array" count="75">0.1629289 6.35684e-4 0.5 0.3314644 6.35624e-4 0.5 0.4999999 6.35594e-4 0.5 0.6685354 6.35564e-4 0.5 0.8370708 6.35505e-4 0.5 0.162929 0.2503179 0.5 0.3314645 0.2503178 0.5 0.4999999 0.2503178 0.5 0.6685354 0.2503178 0.5 0.8370709 0.2503177 0.5 0.162929 0.5000001 0.5 0.3314645 0.5000001 0.5 0.5 0.5 0.5 0.6685355 0.5 0.5 0.8370709 0.4999999 0.5 0.1629291 0.7496823 0.5 0.3314646 0.7496822 0.5 0.5000001 0.7496822 0.5 0.6685355 0.7496822 0.5 0.8370711 0.7496821 0.5 0.1629291 0.9993645 0.5 0.3314646 0.9993644 0.5 0.5000001 0.9993644 0.5 0.6685356 0.9993644 0.5 0.8370711 0.9993643 0.5</float_array>
+          <technique_common>
+            <accessor source="#geom-Plane03-map1-array" count="25" stride="3">
+              <param name="S" type="float"/>
+              <param name="T" type="float"/>
+              <param name="P" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="geom-Plane03-vertices">
+          <input semantic="POSITION" source="#geom-Plane03-positions"/>
+        </vertices>
+        <triangles material="ColorMaterial" count="32">
+          <input semantic="VERTEX" source="#geom-Plane03-vertices" offset="0"/>
+          <input semantic="NORMAL" source="#geom-Plane03-normals" offset="1"/>
+          <input semantic="TEXCOORD" source="#geom-Plane03-map1" offset="2" set="1"/>
+          <p>5 0 5 0 1 0 6 2 6 1 3 1 6 2 6 0 1 0 6 2 6 1 3 1 7 4 7 2 5 2 7 4 7 1 3 1 7 4 7 2 5 2 8 6 8 3 7 3 8 6 8 2 5 2 8 6 8 3 7 3 9 8 9 4 9 4 9 8 9 3 7 3 10 10 10 5 0 5 11 11 11 6 2 6 11 11 11 5 0 5 11 11 11 6 2 6 12 12 12 7 4 7 12 12 12 6 2 6 12 12 12 7 4 7 13 13 13 8 6 8 13 13 13 7 4 7 13 13 13 8 6 8 14 14 14 9 8 9 14 14 14 8 6 8 15 15 15 10 10 10 16 16 16 11 11 11 16 16 16 10 10 10 16 16 16 11 11 11 17 17 17 12 12 12 17 17 17 11 11 11 17 17 17 12 12 12 18 18 18 13 13 13 18 18 18 12 12 12 18 18 18 13 13 13 19 19 19 14 14 14 19 19 19 13 13 13 20 20 20 15 15 15 21 21 21 16 16 16 21 21 21 15 15 15 21 21 21 16 16 16 22 22 22 17 17 17 22 22 22 16 16 16 22 22 22 17 17 17 23 23 23 18 18 18 23 23 23 17 17 17 23 23 23 18 18 18 24 24 24 19 19 19 24 24 24 18 18 18</p>
+        </triangles>
+      </mesh>
+    </geometry>
+  </library_geometries>
+  <library_lights>
+    <light id="EnvironmentAmbientLight" name="EnvironmentAmbientLight">
+      <technique_common>
+        <ambient>
+          <color>0 0 0</color>
+        </ambient>
+      </technique_common>
+    </light>
+  </library_lights>
+  <library_visual_scenes>
+    <visual_scene id="MaxScene">
+      <node name="EnvironmentAmbientLight">
+        <instance_light url="#EnvironmentAmbientLight"/>
+      </node>
+      <node id="node-Plane03" name="Plane03">
+        <instance_geometry url="#geom-Plane03">
+          <bind_material>
+            <technique_common>
+              <instance_material symbol="ColorMaterial" target="#ColorEffectR8G8B136-material"/>
+            </technique_common>
+          </bind_material>
+        </instance_geometry>
+      </node>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene>
+    <instance_visual_scene url="#MaxScene"/>
+  </scene>
+</COLLADA>

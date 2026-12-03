@@ -1,0 +1,20 @@
+
+
+
+
+
+
+
+function aiMain.videoIntro_onEnter()
+
+
+this.currentState("videoIntro")
+
+this.ocultarFichas()
+
+
+
+
+
+
+end

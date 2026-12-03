@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="..\Sources\S3DEngine_Win32.cpp" />
+    <ClCompile Include="..\Sources\S3DX\S3DXAIConstant.h">
+      <Filter>S3DX</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Sources\S3DX\S3DXTypes.h">
+      <Filter>S3DX</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Sources\S3DX\S3DXAIEngineAPI.h">
+      <Filter>S3DX</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Sources\S3DX\S3DXAIFunction.h">
+      <Filter>S3DX</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Sources\S3DX\S3DXAIModel.h">
+      <Filter>S3DX</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Sources\S3DX\S3DXAIPackage.h">
+      <Filter>S3DX</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Sources\S3DX\S3DXAIVariable.h">
+      <Filter>S3DX</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Sources\S3DX\S3DXAIVariables.h">
+      <Filter>S3DX</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Sources\S3DX\S3DXConfig.h">
+      <Filter>S3DX</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Sources\S3DX\S3DXMacros.h">
+      <Filter>S3DX</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Sources\S3DX\S3DXPlatform.h">
+      <Filter>S3DX</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Sources\S3DX\S3DXPlugin.h">
+      <Filter>S3DX</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\Sources\S3DClient_Wrapper.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="..\Sources\S3DEngine.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\Sources\MainIcon.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="S3DX">
+      <UniqueIdentifier>{5e2b086f-f2bd-4c04-83d0-6dd0cd9307f7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AIModels">
+      <UniqueIdentifier>{6ac9442f-4980-4a29-a6be-1b52a0637b00}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

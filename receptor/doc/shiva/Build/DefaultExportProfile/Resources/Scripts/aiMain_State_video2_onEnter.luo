@@ -1,0 +1,20 @@
+
+
+
+
+
+
+
+function aiMain.video2_onEnter()
+
+
+this.sendEvent("onEnviarTecla","a")
+this.currentState("video2")
+
+this.ocultarFichas()
+
+
+
+
+
+end

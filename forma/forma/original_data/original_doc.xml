@@ -1,0 +1,348 @@
+<formacmds>
+	<init>
+		<debug show="false" />
+		<loadscn scene="blanco" />
+		<setcamera cam_tag="_camera" />
+		<preload type="model" id="1" file="data/tarjeta.stk" model="tarjetaSinMarco" />
+		<preload type="texture" id="1" file="data/01.jpg" ext="jpg" />
+		<preload type="texture" id="2" file="data/02.jpg" ext="jpg" />
+		<preload type="texture" id="3" file="data/03.jpg" ext="jpg" />
+		<preload type="texture" id="103" file="data/03.ogg" ext="ogg" />
+		<preload type="texture" id="4" file="data/04.jpg" ext="jpg" />
+		<preload type="texture" id="5" file="data/05.jpg" ext="jpg" />
+		<preload type="texture" id="6" file="data/06.jpg" ext="jpg" />
+		<preload type="texture" id="106" file="data/06.ogg" ext="ogg" />
+		<preload type="texture" id="7" file="data/07.jpg" ext="jpg" />
+		<preload type="texture" id="8" file="data/08.jpg" ext="jpg" />
+		<preload type="texture" id="9" file="data/09.jpg" ext="jpg" />
+		<preload type="texture" id="109" file="data/09.ogg" ext="ogg" />
+		<preload type="texture" id="10" file="data/10.jpg" ext="jpg" />
+		<preload type="texture" id="11" file="data/11.jpg" ext="jpg" />
+		<preload type="texture" id="12" file="data/12.jpg" ext="jpg" />
+		<preload type="texture" id="13" file="data/13.jpg" ext="jpg" />
+		<set id="angulo" value="25" />
+		<set id="lateral" value="-2" />
+		<set id="retroceder" value="-10" />
+		<set id="avanzar" value="10" />
+		<set id="miniretroceder" value="-5" />
+		<set id="miniavanzar" value="5" />
+		<set id="giro" value="90" />
+		<set id="espera" value="1" />
+
+		<camera cmd="device" value="0" />
+		<camera cmd="fps" value="25" />
+		<camera cmd="width" value="640" />
+		<camera cmd="height" value="480" />
+		<camera cmd="start" />
+
+		<load />
+		<delay value="$espera" />
+	</init>
+	<blocks>
+		
+	   <block> <!--   BLOQUE 1 -->
+              	<init>
+			<create id="1" />
+			<alpha id="1" level="0" mode="set" />
+			<set_model id="1" model="1" />
+			<set_texture id="1" texture="1" />
+			<create id="2" />
+			<alpha id="2" level="0" mode="set" />
+			<set_model id="2" model="1" />
+			<set_texture id="2" texture="2" />
+			<create id="3" />
+			<alpha id="3" level="0" mode="set" />
+			<set_model id="3" model="1" />
+			<set_texture id="3" texture="3" />
+			<create id="4" />
+			<alpha id="4" level="0" mode="set" />
+			<set_model id="4" model="1" />
+			<set_texture id="4" texture="4" />
+				<set_position id="1" target="_p1c" mode="set"/>
+				<move id="1" x="$lateral" mode="set" />
+				<rotate id="1" x="0" y="$angulo" z="0" mode="set" />
+				<set_position id="2" target="_p1c" mode="set"/>	
+				<move id="2" x="$lateral" mode="set" />
+				<rotate id="2" x="0" y="$angulo" z="0" mode="set" />
+				<move id="2" x="0" y="0" z="$avanzar" />		
+				<set_position id="3" target="_p1c" mode="set"/>	
+				<move id="3" x="$lateral" mode="set" />
+				<rotate id="3" x="0" y="$angulo" z="0" mode="set" />		
+				<move id="3" x="0" y="0" z="$avanzar" />
+				<set_position id="4" target="_p1c" mode="set"/>	
+				<move id="4" x="$lateral" mode="set" />
+				<rotate id="4" x="0" y="$angulo" z="0" mode="set" />
+				<move id="4" x="0" y="0" z="$avanzar" />
+				<alpha id="1" level="1" />
+			<cameragoto place="1" />
+			<cameramove z="-250" x="-20" />
+	      	</init>
+	      	<slides>
+			<slide>
+				<rollback>
+					<move id="1" x="0" y="0" z="$avanzar" />
+					<move id="2" x="0" y="0" z="$avanzar" />
+					<alpha id="2" level="0" />
+				</rollback>
+			</slide>
+			<slide>
+				<move id="1" x="0" y="0" z="$retroceder" />
+				<move id="2" x="0" y="0" z="$retroceder" />
+				<alpha id="2" level="1" />
+				<rollback>
+					<move id="1" x="0" y="0" z="$avanzar" />
+					<move id="2" x="0" y="0" z="$avanzar" />
+					<move id="3" x="0" y="0" z="$avanzar" />
+					<set_texture id="3" texture="3" />
+					<alpha id="3" level="0" />
+				</rollback>
+			</slide>
+			<slide>
+				<move id="1" x="0" y="0" z="$retroceder" />
+				<move id="2" x="0" y="0" z="$retroceder" />
+				<move id="3" x="0" y="0" z="$retroceder" />
+				<alpha id="3" level="1" />
+				<set_texture id="3" texture="103" />
+				<rollback>
+					<move id="1" x="0" y="0" z="$avanzar" />
+					<move id="2" x="0" y="0" z="$avanzar" />
+					<move id="3" x="0" y="0" z="$avanzar" />
+					<move id="4" x="0" y="0" z="$avanzar" />
+					<alpha id="4" level="0" />
+					<set_texture id="3" texture="103" />
+				</rollback>
+			</slide>
+			<slide>
+				<set_texture id="3" texture="3" />
+				<move id="1" x="0" y="0" z="$retroceder" />
+				<move id="2" x="0" y="0" z="$retroceder" />
+				<move id="3" x="0" y="0" z="$retroceder" />
+				<move id="4" x="0" y="0" z="$retroceder" />
+				<alpha id="4" level="1" />
+			</slide>
+		</slides>
+		<end>
+			<camerareset />
+			<delete_all />
+		</end>
+	</block>
+
+	<block> <!--   BLOQUE 2 -->
+              	<init>
+			<create id="1" />
+			<alpha id="1" level="0" mode="set" />
+			<set_model id="1" model="1" />
+			<set_texture id="1" texture="5" />
+			<create id="2" />
+			<alpha id="2" level="0" mode="set" />
+			<set_model id="2" model="1" />
+			<set_texture id="2" texture="6" />
+			<create id="3" />
+			<alpha id="3" level="0" mode="set" />
+			<set_model id="3" model="1" />
+			<set_texture id="3" texture="7" />
+			<create id="4" />
+			<alpha id="4" level="0" mode="set" />
+			<set_model id="4" model="1" />
+			<set_texture id="4" texture="8" />
+			<create id="5" />
+			<alpha id="5" level="0" mode="set" />
+			<set_model id="5" model="1" />
+			<set_texture id="5" texture="9" />
+				<set_position id="1" target="_p2c" mode="set" />
+				<set_position id="2" target="_p2r" mode="set" />
+				<set_position id="3" target="_p2r" mode="set" />
+				<move id="3" z="$miniretroceder" mode="set" />
+				<set_position id="4" target="_p2r" mode="set" />
+				<move id="4" z="$miniretroceder" mode="set" />
+				<move id="4" z="$miniretroceder" mode="set" />
+				<set_position id="5" target="_p2r" mode="set" />
+				<move id="5" z="$miniretroceder" mode="set" />
+				<move id="5" z="$miniretroceder" mode="set" />
+				<move id="5" z="$miniretroceder" mode="set" />
+				<alpha id="1" level="1" />
+				<alpha id="2" level="1" />
+				<alpha id="3" level="1" />
+				<alpha id="4" level="1" />
+				<alpha id="5" level="1" />
+			<cameragoto place="2" />
+			<cameramove z="-200" x="-30" />
+			<camerarotate y="0" />
+	      	</init>
+		<slides>
+			<slide>
+				<rollback>
+					<set_position id="1" target="_p2c" />	
+					<set_position id="2" target="_p2r" />
+					<move id="3" z="$miniretroceder" />
+					<move id="4" z="$miniretroceder" />
+					<move id="5" z="$miniretroceder" />
+					<set_texture id="2" texture="6" />
+				</rollback>
+			</slide>
+			<slide>
+				<set_position id="1" target="_p2l" />
+				<set_position id="2" target="_p2c" />
+				<set_texture id="2" texture="106" />
+				<move id="3" z="$miniavanzar" />
+				<move id="4" z="$miniavanzar" />
+				<move id="5" z="$miniavanzar" />
+				<rollback>
+					<move id="1" z="$miniavanzar" />
+					<set_position id="2" target="_p2c" />	
+					<set_texture id="2" texture="106" />
+					<set_position id="3" target="_p2r" />
+					<set_texture id="3" texture="7" />
+					<move id="4" z="$miniretroceder" />
+					<move id="5" z="$miniretroceder" />
+				</rollback>
+			</slide>
+			<slide>
+				<move id="1" z="$miniretroceder" />
+				<set_position id="2" target="_p2l" />
+				<set_texture id="2" texture="6" />
+				<set_position id="3" target="_p2c" />
+				<move id="3" y="3" />
+				<rotate id="3" z="$giro" />
+				<set_texture_video id="3" />
+				<move id="4" z="$miniavanzar" />
+				<move id="5" z="$miniavanzar" />
+				<rollback>
+					<move id="1" z="$miniavanzar" />
+					<move id="2" z="$miniavanzar" />
+					<set_position id="3" target="_p2c" />
+					<move id="3" y="3" />
+					<rotate id="3" z="$giro" />	
+					<set_texture_video id="3" />
+					<set_position id="4" target="_p2r" />
+					<move id="5" z="$miniretroceder" />
+				</rollback>
+			</slide>
+			<slide>
+				<move id="1" z="$miniretroceder" />
+				<move id="2" z="$miniretroceder" />
+				<set_position id="3" target="_p2l" />
+				<set_texture id="3" texture="7" />
+				<set_position id="4" target="_p2c" />
+				<move id="5" z="$miniavanzar" />
+				<rollback>
+					<move id="1" z="$miniavanzar" />
+					<move id="2" z="$miniavanzar" />
+					<move id="3" z="$miniavanzar" />
+					<set_position id="4" target="_p2c" />	
+					<set_position id="5" target="_p2r" />
+					<set_texture id="5" texture="9" />
+				</rollback>
+			</slide>
+			<slide>
+				<move id="1" z="$miniretroceder" />
+				<move id="2" z="$miniretroceder" />
+				<move id="3" z="$miniretroceder" />
+				<set_position id="4" target="_p2l" />
+				<set_position id="5" target="_p2c" />
+				<set_texture id="5" texture="109" />
+			</slide>
+	     	</slides>
+		<end>
+			<camerareset />
+			<delete_all />
+		</end>
+	</block>
+		
+	<block> <!--   BLOQUE 3 -->
+		<init>
+			<create id="1" />
+			<alpha id="1" level="0" mode="set" />
+			<set_model id="1" model="1" />
+			<set_texture id="1" texture="10" />
+			<create id="2" />
+			<alpha id="2" level="0" mode="set" />
+			<set_model id="2" model="1" />
+			<set_texture id="2" texture="11" />
+			<create id="3" />
+			<alpha id="3" level="0" mode="set" />
+			<set_model id="3" model="1" />
+			<set_texture id="3" texture="12" />
+			<create id="4" />
+			<alpha id="4" level="0" mode="set" />
+			<set_model id="4" model="1" />
+			<set_texture id="4" texture="13" />
+				<set_position id="1" target="_p3c" mode="set"/>
+				<move id="1" x="$lateral" mode="set" />
+				<rotate id="1" x="0" y="$angulo" z="0" mode="set" />
+				<set_position id="2" target="_p3c" mode="set"/>	
+				<move id="2" x="$lateral" mode="set" />
+				<rotate id="2" x="0" y="$angulo" z="0" mode="set" />		
+				<move id="2" x="0" y="0" z="$avanzar" mode="set" />
+				<set_position id="3" target="_p3c" mode="set"/>	
+				<move id="3" x="$lateral" mode="set" />
+				<rotate id="3" x="0" y="$angulo" z="0" mode="set" />		
+				<move id="3" x="0" y="0" z="$avanzar" mode="set" />
+				<set_position id="4" target="_p3c" mode="set"/>	
+				<move id="4" x="$lateral" mode="set" />
+				<rotate id="4" x="0" y="$angulo" z="0" mode="set" />		
+				<move id="4" x="0" y="0" z="$avanzar" mode="set" />
+				<alpha id="1" level="1" />
+			<cameragoto place="3" />
+			<_camerarotate y="-5" />
+			<cameramove z="-225" x="25" />
+		</init>
+	      	<slides>
+			<slide>
+				<rollback>
+					<move id="1" x="0" y="0" z="$avanzar" />
+					<move id="2" x="0" y="0" z="$avanzar" />
+					<alpha id="2" level="0" />
+				</rollback>
+			</slide>
+			<slide>
+				<move id="1" x="0" y="0" z="$retroceder" />
+				<move id="2" x="0" y="0" z="$retroceder" />
+				<alpha id="2" level="1" />
+				<rollback>
+					<move id="1" x="0" y="0" z="$avanzar" />
+					<move id="2" x="0" y="0" z="$avanzar" />
+					<move id="3" x="0" y="0" z="$avanzar" />
+					<alpha id="3" level="0" />
+				</rollback>
+			</slide>
+			<slide>
+				<move id="1" x="0" y="0" z="$retroceder" />
+				<move id="2" x="0" y="0" z="$retroceder" />
+				<move id="3" x="0" y="0" z="$retroceder" />
+				<alpha id="3" level="1" />
+				<rollback>
+					<move id="1" x="0" y="0" z="$avanzar" />
+					<move id="2" x="0" y="0" z="$avanzar" />
+					<move id="3" x="0" y="0" z="$avanzar" />
+					<move id="4" x="0" y="0" z="$avanzar" />
+					<alpha id="4" level="0" />
+				</rollback>
+			</slide>
+			<slide>
+				<move id="1" x="0" y="0" z="$retroceder" />
+				<move id="2" x="0" y="0" z="$retroceder" />
+				<move id="3" x="0" y="0" z="$retroceder" />
+				<move id="4" x="0" y="0" z="$retroceder" />
+				<alpha id="4" level="1" />
+			</slide>
+		</slides>
+		<end>
+			<camerareset />
+			<delete_all />
+		</end>
+	   </block>
+	   <block>
+		<init>
+			<goto block="-1" slide="-1" />
+		</init>
+		<slides>
+		</slides>
+		<fin>
+		</fin>
+	   </block>
+		
+	</blocks>
+	<end>
+	</end>
+</formacmds>

@@ -1,0 +1,55 @@
+
+
+
+
+
+
+
+function aiMain.saveImage()
+
+
+
+
+
+
+
+
+
+local hUser=application.getCurrentUser()
+local save=hud.getComponent(hUser,"save.lbSaved")
+if(this.showCode())then
+
+ hud.setComponentOpacity(save,0)
+this.showCode(false)
+else
+local wx,wy=system.getCurrentScreenResolution()
+application.saveCurrentUserViewportToTexture("file.jpg",wx,wy)
+
+
+local anyo=string.getSubString((""..system.getYear()),0,4)
+local mes=string.getSubString(""..(system.getMonth()+101),1,2)
+local dia=string.getSubString(""..(system.getDayOfMonth()+100),1,2)
+local fecha=anyo..mes..dia
+
+
+local segundos=system.getTimeOfDay()
+local minutos=math.floor(segundos/60)
+segundos=segundos-(minutos*60)
+local horas=math.floor(minutos/60)
+minutos=minutos-(horas*60)
+
+local hora=horas..minutos..segundos
+
+local name=this.prefijo().."-"..fecha.."-"..hora
+cache.sendFile("file.jpg","file://"..system.getDocumentsDirectory().."/"..name..".jpg")
+
+hud.setLabelText(save,"Guardado:\n"..name)
+hud.setComponentOpacity(save,255)
+this.showCode(true)
+
+
+
+
+end
+
+end

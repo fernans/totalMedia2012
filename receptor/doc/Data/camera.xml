@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dsvl_input>
+	<camera show_format_dialog="false" friendly_name="PGR" frame_width=640 frame_height=480 frame_rate=30.0 >
+		<pixel_format>
+			<RGB32 flip_v="false"/>
+		</pixel_format>
+	</camera>
+</dsvl_input>

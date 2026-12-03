@@ -1,0 +1,6 @@
+<DllImport("user32.dll", CallingConvention:=CallingConvention.StdCall, _
+           CharSet:=CharSet.Unicode, EntryPoint:="keybd_event", _
+           ExactSpelling:=True, SetLastError:=True)> _
+Public Shared Function keybd_event(ByVal bVk As Byte, ByVal bScan As Byte, _
+                              ByVal dwFlags As Int32, ByVal dwExtraInfo As Int32) As Boolean
+End Function

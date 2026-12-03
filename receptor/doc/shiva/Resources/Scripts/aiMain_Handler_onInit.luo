@@ -1,0 +1,33 @@
+
+
+
+
+
+
+
+function aiMain.onInit()
+
+
+application.setCurrentUserScene("main")
+hud.setCursorVisible(application.getCurrentUser(),false)
+
+
+local fondo=application.getCurrentUserSceneTaggedObject("fondo")
+shape.overrideMeshMaterialEffectMap0(fondo,"pmFondo",shape.kMapTypePixelMap)
+
+
+xml.receive(this.hXml(),application.getPackDirectory().."/config.txt")
+
+
+for a=1,this.numVideos()do
+cache.addFile("textura"..a..".ogg","./Videos/textura"..a..".ogg")
+end
+
+
+
+hud.newTemplateInstance(application.getCurrentUser(),"adornos","__")
+hud.newTemplateInstance(application.getCurrentUser(),"save","save")
+
+hud.setComponentRotation(hud.getComponent(application.getCurrentUser(),"save.lbSaved"),-90)
+
+end

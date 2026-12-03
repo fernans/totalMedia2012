@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<?xml-stylesheet type="text/xsl" href="MoviePlayer.xsl"?>
+
+<ExportReport name="MoviePlayer" Compress_Size="127936" UnCompress_Size="374047" FileCount="11" >
+	<Resource Name="HUD" Compress_Size="277" UnCompress_Size="809" FileCount="1" >
+		<File Name="MoviePlayer" UnCompress_Size="809" Compress_Size="277" Extension="hud" />
+	</Resource>
+	<Resource Name="Textures" Compress_Size="122055" UnCompress_Size="349672" FileCount="1" >
+		<File Name="Home" UnCompress_Size="349672" Compress_Size="122055" Extension="dds" />
+	</Resource>
+	<Resource Name="Scripts" Compress_Size="1350" UnCompress_Size="2200" FileCount="4" >
+		<File Name="MoviePlayer_Main_Handler_onEnterFrame" UnCompress_Size="418" Compress_Size="282" Extension="lub" />
+		<File Name="MoviePlayer_Main_Handler_onInit" UnCompress_Size="1384" Compress_Size="777" Extension="lub" />
+		<File Name="MoviePlayer_Main_Handler_onApplicationWillQuit" UnCompress_Size="231" Compress_Size="171" Extension="lub" />
+		<File Name="MoviePlayer_Main_Handler_onMouseButtonDown" UnCompress_Size="167" Compress_Size="120" Extension="lub" />
+	</Resource>
+	<Resource Name="Meshes" Compress_Size="3351" UnCompress_Size="18509" FileCount="1" >
+		<File Name="BallDynamics_Plane" UnCompress_Size="18509" Compress_Size="3351" Extension="msh" />
+	</Resource>
+	<Resource Name="Scenes" Compress_Size="623" UnCompress_Size="2347" FileCount="1" >
+		<File Name="MoviePlayer" UnCompress_Size="2347" Compress_Size="623" Extension="scn" />
+	</Resource>
+	<Resource Name="Materials" Compress_Size="94" UnCompress_Size="175" FileCount="1" >
+		<File Name="MoviePlayer_Video" UnCompress_Size="175" Compress_Size="94" Extension="mat" />
+	</Resource>
+	<Resource Name="AIModels" Compress_Size="117" UnCompress_Size="153" FileCount="1" >
+		<File Name="MoviePlayer_Main" UnCompress_Size="153" Compress_Size="117" Extension="aim" />
+	</Resource>
+	<Resource Name="Games" Compress_Size="69" UnCompress_Size="182" FileCount="1" >
+		<File Name="MoviePlayer" UnCompress_Size="182" Compress_Size="69" Extension="gam" />
+	</Resource>
+</ExportReport>

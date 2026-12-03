@@ -1,0 +1,22 @@
+
+
+
+
+
+
+
+function asCalib.onIniciar()
+
+
+
+
+
+
+hud.setCursorVisible(application.getCurrentUser(),false)
+
+
+local fondo=application.getCurrentUserSceneTaggedObject("fondo")
+shape.overrideMeshMaterialEffectMap0(fondo,"pmFondo",shape.kMapTypePixelMap)
+object.setVisible(fondo,false)
+
+end

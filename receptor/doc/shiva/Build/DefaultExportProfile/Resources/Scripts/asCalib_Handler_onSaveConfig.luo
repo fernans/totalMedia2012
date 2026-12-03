@@ -1,0 +1,16 @@
+
+
+
+
+
+
+
+function asCalib.onSaveConfig(id,mx,my)
+
+
+
+
+
+log.message("save: "..id.." ("..mx..","..my..")")
+
+end

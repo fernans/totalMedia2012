@@ -1,0 +1,15 @@
+
+
+
+
+
+
+
+function aiMain.onSetRadial(_rx,_ry)
+
+
+this.rx(_rx)
+this.ry(_ry)
+
+
+end

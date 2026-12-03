@@ -1,0 +1,175 @@
+<formacmds>
+	<init>
+		<debug show="true" />
+		<loadscn scene="verde" />
+		<setcamera cam_tag="_camera" />
+		<preload type="model" id="1" file="data/tarjeta.stk" model="tarjetaSinMarco" />
+		<preload type="texture" id="1" file="data/01.jpg" ext="jpg" />
+		<preload type="texture" id="2" file="data/02.jpg" ext="jpg" />
+		<preload type="texture" id="3" file="data/03.jpg" ext="jpg" />
+		<preload type="texture" id="4" file="data/04.jpg" ext="jpg" />
+
+		<set id="angulo" value="25" />
+		<set id="lateral" value="-2" />
+		<set id="retroceder" value="-10" />
+		<set id="avanzar" value="10" />
+		<set id="miniretroceder" value="-5" />
+		<set id="miniavanzar" value="5" />
+		<set id="giro" value="90" />
+		<set id="espera" value="1" />
+
+		<load />
+
+			<create id="m0" />
+			<set_model id="m0" model="1" />
+			<set_texture id="m0" texture="1" />
+			<set_position id="m0" target="_p5c" mode="set"/>
+			<move id="m0" z="-10" mode="set" />
+			<rotate id="m0" x="-90" y="180" mode="set" />
+			<move id="m0" z="-10" mode="set" />
+			<cameragoto place="2" mode="set" />
+			<cameragoto place="5" mode="set" />
+			<camerarotate x="10" y="180" mode="set" />
+			<cameramove z="1000" y="-100" mode="set" />
+			<camerasmooth value="2" />
+			<camerafov value="40" />
+			<set id="acercarse" value="-250" />
+
+			<create id="m1" />
+			<create id="m2" />
+			<create id="m3" />
+			<create id="m4" />
+			<set_model id="m1" model="1" />
+			<set_model id="m2" model="1" />
+			<set_model id="m3" model="1" />
+			<set_model id="m4" model="1" />
+			<set_texture id="m1" texture="1" />
+			<set_texture id="m2" texture="2" />
+			<set_texture id="m3" texture="3" />
+			<set_texture id="m4" texture="4" />
+			<set_position id="m1" target="_p1c" mode="set"/>
+			<set_position id="m2" target="_p2c" mode="set"/>
+			<set_position id="m3" target="_p3c" mode="set"/>
+			<set_position id="m4" target="_p4c" mode="set"/>
+
+		<delay value="$espera" />
+		<goto block="0" slide="0" />
+	</init>
+	<blocks>
+
+	  <block> <!--- BLOQUE 0 : MENU -->
+		<init>
+			<camerareset />
+			<camerarotate x="10" y="180" />
+			<cameramove z="1000" y="-100" />
+			<set id="opcion" value="0" />
+		</init>
+		<slides>
+			<slide>
+				<goto slide="2" mode="set" />
+				<goto slide="2" />				
+			</slide>
+			<slide>
+				<goto slide="5" mode="set" />
+				<goto slide="5" />
+			</slide>
+			<slide><!-- opcion 1 Cub.A -->
+				<set id="opcion" value="2" />
+				<scale id="m4" x="1" y="1"  />
+				<scale id="m1" x="1.5" y="1.5"  />
+				<scale id="m2" x="1" y="1"  />
+			</slide>
+			<slide><!-- opcion 2 Cub.B -->
+				<set id="opcion" value="4" />
+				<scale id="m1" x="1" y="1"  />
+				<scale id="m2" x="1.5" y="1.5"  />
+				<scale id="m3" x="1" y="1"  />
+			</slide>
+			<slide><!-- opcion 3 Alter.B -->
+				<set id="opcion" value="6" />
+				<scale id="m2" x="1" y="1"  />
+				<scale id="m3" x="1.5" y="1.5"  />
+				<scale id="m4" x="1" y="1"  />
+			</slide>
+			<slide><!-- opcion 4 Alter.A -->
+				<set id="opcion" value="8" />
+				<scale id="m3" x="1" y="1"  />
+				<scale id="m4" x="1.5" y="1.5"  />
+				<scale id="m1" x="1" y="1"  />
+			</slide>
+			<slide>
+				<goto slide="2" mode="set" />
+				<goto slide="2" />
+			</slide>
+		</slides>
+		<end>
+			<scale id="m1" x="1" y="1"  />
+			<scale id="m2" x="1" y="1"  />
+			<scale id="m3" x="1" y="1"  />
+			<scale id="m3" x="1" y="1"  />
+		</end>
+	  </block>
+	<block><!--- BLOQUE 1 : SWITCH MENU-->
+		<slides>
+			<slide>
+				<goto block="$opcion" slide="0" />
+			</slide>
+		</slides>
+	</block>
+		
+	<block> <!--   BLOQUE 2 -->
+	      	<slides>
+			<slide>
+				<camerareset />
+				<camerarotate y="285" /><!-- 180+35+70 -->
+				<cameramove z="$acercarse" />
+			</slide>
+		</slides>
+	</block>
+	<block><slides><slide><!-- Return to Menu -->
+			<goto block="0" slide="0" />
+	</slide></slides></block>
+
+	<block> <!--   BLOQUE 4 -->
+	      	<slides>
+			<slide>
+				<camerareset />
+				<camerarotate y="215" /><!-- 180+35 -->
+				<cameramove z="$acercarse" />
+			</slide>
+		</slides>
+	</block>
+	<block><slides><slide><!-- Return to Menu -->
+			<goto block="0" slide="0" />
+	</slide></slides></block>
+
+	<block> <!--   BLOQUE 6 -->
+	      	<slides>
+			<slide>
+				<camerareset />
+				<camerarotate y="145" /><!-- 180-35 -->
+				<cameramove z="$acercarse"  />
+			</slide>
+		</slides>
+	</block>
+	<block><slides><slide><!-- Return to Menu -->
+			<goto block="0" slide="0" />
+	</slide></slides></block>
+
+	<block> <!--   BLOQUE 8 -->
+	      	<slides>
+			<slide>
+				<camerareset />
+				<camerarotate y="75" /><!-- 180-35-70 -->
+				<cameramove z="$acercarse"  />
+			</slide>
+		</slides>
+	</block>
+	<block><slides><slide><!-- Return to Menu -->
+			<goto block="0" slide="0" />
+	</slide></slides></block>
+	
+	</blocks>
+	<end>
+	</end>
+</formacmds>

@@ -1,0 +1,19 @@
+
+
+
+
+
+
+
+function aiMain.onMouseButtonUp(nButton,nPointX,nPointY,nRayPntX,nRayPntY,nRayPntZ,nRayDirX,nRayDirY,nRayDirZ)
+
+
+
+
+
+
+
+this.sendEvent("onOutId",nButton)
+
+
+end

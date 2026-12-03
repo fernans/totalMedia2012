@@ -1,0 +1,19 @@
+
+
+
+
+
+
+
+function asCalib.onInit()
+
+
+
+
+
+
+
+
+this.postEvent(1,"onIniciar")
+
+end

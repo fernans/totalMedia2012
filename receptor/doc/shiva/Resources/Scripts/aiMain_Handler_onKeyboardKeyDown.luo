@@ -1,0 +1,23 @@
+
+
+
+
+
+
+
+function aiMain.onKeyboardKeyDown(kKeyCode)
+
+
+
+
+
+
+if(kKeyCode==input.kKeyReturn)then
+this.saveImage()
+end
+
+if(kKeyCode==input.kKey7 or kKeyCode==input.kKeyHome)then
+this.pressQuitFlag(true)
+end
+
+end

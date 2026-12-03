@@ -1,0 +1,21 @@
+
+
+
+
+
+
+
+function aiMain.mostrarFichas()
+
+
+for i=1,8 do
+local d=table.getAt(this.objetos(),i-1)
+if(d~=nil)then
+
+object.setScale(d,this.escalaFicha(),this.escalaFicha(),this.escalaFicha())
+
+end
+end
+
+
+end
